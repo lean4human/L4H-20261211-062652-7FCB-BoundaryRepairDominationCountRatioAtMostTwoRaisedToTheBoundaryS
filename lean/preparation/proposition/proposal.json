@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A set $S$ of vertices of a finite simple graph dominates it if every vertex is in $S$ or has a neighbour in $S$; $\\operatorname{d}(H)$ is the number of dominating subsets of $H$. Let $G,H$ be graphs on the same finite vertex set $V$ and $B\\subseteq V$ such that every edge of $H$ incident to a vertex outside $B$ is an edge of $G$. Then $\\operatorname{d}(H)\\le 2^{|B|}\\operatorname{d}(G)$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- Source: \"A set $S$ of vertices of a finite simple graph dominates the graph if\n-- each vertex is in $S$ or has a neighbor in $S$.\"\ndef wishpool_dominates {V : Type} (G : SimpleGraph V) (S : Finset V) : Prop :=\n  ∀ v : V, v ∈ S ∨ ∃ u ∈ S, G.Adj v u\n\n-- Source: \"$\\ds(H)$ for the number of all dominating subsets of $H$\".\nnoncomputable def wishpool_domCount {V : Type} [Fintype V] (G : SimpleGraph V) : ℕ :=\n  {S : Finset V | wishpool_dominates G S}.ncard\n\n-- Lemma (Boundary repair): every $H$-edge incident to a vertex outside $B$ is a\n-- $G$-edge  ⟹  d(H) ≤ 2^{|B|} d(G).\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V] (G H : SimpleGraph V) (B : Finset V),\n    (∀ u v : V, H.Adj u v → (u ∉ B ∨ v ∉ B) → G.Adj u v) →\n    wishpool_domCount H ≤ 2 ^ B.card * wishpool_domCount G\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-65c06169a556c626f9e91c7b247dc61a82fd88c5",
+  "reading": {
+    "en": {
+      "contribution": "The proof is an injection sending each dominating set of one graph to the pair formed by its union with the boundary set and its intersection with the boundary set, which lands in pairs consisting of a dominating set of the other graph (the graph containing every edge of the first that touches a vertex outside the boundary set) and a subset of the boundary set. Adding the boundary set repairs any vertex whose only dominators lay across the changed edges, and the intersection with the boundary set allows the original set to be recovered. It underlies the seam bound, the torus bound, the rectangle error bound and the weighted extensions.",
+      "credit": "Haobo Ma and Wenlin Zhang (this note).",
+      "motivation": "Seams introduced by periodic boundaries or by cutting a region into blocks only affect a thin set of vertices, so one expects the count to change by at most an exponential factor in the size of that set.",
+      "statement": "A set $S$ of vertices of a finite simple graph dominates it if every vertex is in $S$ or has a neighbour in $S$; $\\operatorname{d}(H)$ is the number of dominating subsets of $H$. Let $G,H$ be graphs on the same finite vertex set $V$ and $B\\subseteq V$ such that every edge of $H$ incident to a vertex outside $B$ is an edge of $G$. Then $\\operatorname{d}(H)\\le 2^{|B|}\\operatorname{d}(G)$.",
+      "title": "Boundary repair: domination-count ratio at most two raised to the boundary size"
+    },
+    "zh": {
+      "contribution": "证明是一个单射,把一个图的每个支配集映到由它与边界集的并以及它与边界集的交构成的对,所得的对由另一个图(即包含第一个图中所有与边界集外顶点关联的边的图)的支配集与边界集的子集构成。加入边界集修复了仅依赖被改变的边来被支配的顶点,而与边界集的交使原集合可被还原。它是接缝不等式、环面不等式、矩形误差界及加权推广的基础。",
+      "credit": "Haobo Ma 与 Wenlin Zhang(本文)。",
+      "motivation": "周期边界或分块切割引入的接缝只影响一小部分顶点,因此计数的变化至多是该顶点集大小的指数因子。",
+      "statement": "有限简单图的顶点子集 $S$ 称为支配集,若每个顶点属于 $S$ 或在 $S$ 中有邻点;$\\operatorname{d}(H)$ 为 $H$ 的支配子集个数。设 $G,H$ 是同一有限顶点集 $V$ 上的图,$B\\subseteq V$,且 $H$ 中每条与 $B$ 外顶点关联的边都是 $G$ 的边。则 $\\operatorname{d}(H)\\le 2^{|B|}\\operatorname{d}(G)$。",
+      "title": "边界修复:支配集个数至多相差二的边界集大小次幂倍"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-062652-7FCB-BoundaryRepairDominationCountRatioAtMostTwoRaisedToTheBoundaryS",
+  "review_scope": {
+    "boundary_cases": "$B=\\emptyset$ gives $\\operatorname{d}(H)\\le\\operatorname{d}(G)$ when $H\\subseteq G$; $B=V$ makes the hypothesis vacuous and the bound $\\operatorname{d}(H)\\le 2^{|V|}\\operatorname{d}(G)$ (true since $V$ dominates $G$).",
+    "correspondence": {
+      "conclusion": "$\\operatorname{d}(H)\\le 2^{|B|}\\operatorname{d}(G)$.",
+      "correspondence": "Lemma 2 quantifies over two graphs G,H on a common finite vertex set V and B ⊆ V such that every H-edge incident to a vertex outside B is a G-edge; the Lean hypothesis `∀ u v, H.Adj u v → (u ∉ B ∨ v ∉ B) → G.Adj u v` expresses exactly this, with B a Finset of a Fintype V. The conclusion `domCount H ≤ 2 ^ B.card * domCount G` is the stated d(H) ≤ 2^{|B|} d(G) in ℕ with no subtraction or division, and no assumption is added, dropped or weakened.",
+      "definitions": "$\\operatorname{d}(H)$: number of dominating subsets of $H$, where $S$ dominates if every vertex is in $S$ or has a neighbour in $S$. Graphs are finite simple graphs.",
+      "hypotheses": "For every edge $uv$ of $H$ with $u\\notin B$ or $v\\notin B$, $uv$ is an edge of $G$.",
+      "reviewer": "site-review-uucnhkq4MqRIgpGUc7mujfpv8_L2VG7QJl7AgztxEvE",
+      "scope": "Original curated target direct-d0f95f5a184cf86d7145f26c / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "A set $S$ of vertices of a finite simple graph dominates it if every vertex is in $S$ or has a neighbour in $S$; $\\operatorname{d}(H)$ is the number of dominating subsets of $H$. Let $G,H$ be graphs on the same finite vertex set $V$ and $B\\subseteq V$ such that every edge of $H$ incident to a vertex outside $B$ is an edge of $G$. Then $\\operatorname{d}(H)\\le 2^{|B|}\\operatorname{d}(G)$."
+    },
+    "dependencies": "None; the injection $S\\mapsto(S\\cup B,S\\cap B)$.",
+    "domains": "$V$ any finite type; $G,H$ simple graphs on $V$; $B$ a finite subset of $V$.",
+    "nonvacuity": "Applied in the source with $H=C_m\\square P_n$, $G=P_m\\square P_n$, $B$ the two end columns ($|B|=2n$).",
+    "preparer": "site-publication-65c06169a556c626f9e91c7b247dc61a82fd88c5",
+    "reviewer": "site-review-uucnhkq4MqRIgpGUc7mujfpv8_L2VG7QJl7AgztxEvE",
+    "source_sha256": "7fd98d985afeeadb1bf4a6a7f876a0518aec4e8552199b917a649c011f265980",
+    "target_digest": "683abb94a450f6eda25591aa978ffaa11637696b22f1f9757c0cc8f538e25e01"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 94–99",
+    "path": "README.md",
+    "prior_credit": "Haobo Ma and Wenlin Zhang (this note).",
+    "revision": "65c06169a556c626f9e91c7b247dc61a82fd88c5",
+    "sha256": "7fd98d985afeeadb1bf4a6a7f876a0518aec4e8552199b917a649c011f265980"
+  },
+  "source_digest": "7fd98d985afeeadb1bf4a6a7f876a0518aec4e8552199b917a649c011f265980",
+  "sources": {
+    "README.md": {
+      "sha256": "7fd98d985afeeadb1bf4a6a7f876a0518aec4e8552199b917a649c011f265980"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Source: \"A set $S$ of vertices of a finite simple graph dominates the graph if\n-- each vertex is in $S$ or has a neighbor in $S$.\"\ndef wishpool_dominates {V : Type} (G : SimpleGraph V) (S : Finset V) : Prop :=\n  ∀ v : V, v ∈ S ∨ ∃ u ∈ S, G.Adj v u\n\n-- Source: \"$\\ds(H)$ for the number of all dominating subsets of $H$\".\nnoncomputable def wishpool_domCount {V : Type} [Fintype V] (G : SimpleGraph V) : ℕ :=\n  {S : Finset V | wishpool_dominates G S}.ncard\n\n-- Lemma (Boundary repair): every $H$-edge incident to a vertex outside $B$ is a\n-- $G$-edge  ⟹  d(H) ≤ 2^{|B|} d(G).\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V] (G H : SimpleGraph V) (B : Finset V),\n    (∀ u v : V, H.Adj u v → (u ∉ B ∨ v ∉ B) → G.Adj u v) →\n    wishpool_domCount H ≤ 2 ^ B.card * wishpool_domCount G\n",
+    "state": "preparing",
+    "target_digest": "683abb94a450f6eda25591aa978ffaa11637696b22f1f9757c0cc8f538e25e01"
+  },
+  "target_id": "proposition"
+}

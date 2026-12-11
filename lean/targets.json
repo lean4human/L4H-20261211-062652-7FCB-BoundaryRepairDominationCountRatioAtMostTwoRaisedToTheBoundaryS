@@ -24,6 +24,30 @@
           "value": "周期边界或分块切割引入的接缝只影响一小部分顶点,因此计数的变化至多是该顶点集大小的指数因子。\n\n证明是一个单射,把一个图的每个支配集映到由它与边界集的并以及它与边界集的交构成的对,所得的对由另一个图(即包含第一个图中所有与边界集外顶点关联的边的图)的支配集与边界集的子集构成。加入边界集修复了仅依赖被改变的边来被支配的顶点,而与边界集的交使原集合可被还原。它是接缝不等式、环面不等式、矩形误差界及加权推广的基础。"
         }
       },
+      "review": {
+        "boundary_cases": "$B=\\emptyset$ gives $\\operatorname{d}(H)\\le\\operatorname{d}(G)$ when $H\\subseteq G$; $B=V$ makes the hypothesis vacuous and the bound $\\operatorname{d}(H)\\le 2^{|V|}\\operatorname{d}(G)$ (true since $V$ dominates $G$).",
+        "correspondence": {
+          "conclusion": "$\\operatorname{d}(H)\\le 2^{|B|}\\operatorname{d}(G)$.",
+          "correspondence": "Lemma 2 quantifies over two graphs G,H on a common finite vertex set V and B ⊆ V such that every H-edge incident to a vertex outside B is a G-edge; the Lean hypothesis `∀ u v, H.Adj u v → (u ∉ B ∨ v ∉ B) → G.Adj u v` expresses exactly this, with B a Finset of a Fintype V. The conclusion `domCount H ≤ 2 ^ B.card * domCount G` is the stated d(H) ≤ 2^{|B|} d(G) in ℕ with no subtraction or division, and no assumption is added, dropped or weakened.",
+          "definitions": "$\\operatorname{d}(H)$: number of dominating subsets of $H$, where $S$ dominates if every vertex is in $S$ or has a neighbour in $S$. Graphs are finite simple graphs.",
+          "hypotheses": "For every edge $uv$ of $H$ with $u\\notin B$ or $v\\notin B$, $uv$ is an edge of $G$.",
+          "reviewer": "site-review-uucnhkq4MqRIgpGUc7mujfpv8_L2VG7QJl7AgztxEvE",
+          "scope": "Original curated target direct-d0f95f5a184cf86d7145f26c / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "A set $S$ of vertices of a finite simple graph dominates it if every vertex is in $S$ or has a neighbour in $S$; $\\operatorname{d}(H)$ is the number of dominating subsets of $H$. Let $G,H$ be graphs on the same finite vertex set $V$ and $B\\subseteq V$ such that every edge of $H$ incident to a vertex outside $B$ is an edge of $G$. Then $\\operatorname{d}(H)\\le 2^{|B|}\\operatorname{d}(G)$."
+        },
+        "dependencies": "None; the injection $S\\mapsto(S\\cup B,S\\cap B)$.",
+        "domains": "$V$ any finite type; $G,H$ simple graphs on $V$; $B$ a finite subset of $V$.",
+        "evidence": {
+          "audit_sha256": "2bff4ec34ec3b2b4c2a2363dd4754b4243261df21db974955ee2c6883603f477",
+          "owner_pull_request": 1,
+          "proposal_sha256": "138e9d7f1e0981ab508cf92960f2def277d3fa394af430ee221cdbc141ded249"
+        },
+        "nonvacuity": "Applied in the source with $H=C_m\\square P_n$, $G=P_m\\square P_n$, $B$ the two end columns ($|B|=2n$).",
+        "preparer": "site-publication-65c06169a556c626f9e91c7b247dc61a82fd88c5",
+        "reviewer": "site-review-uucnhkq4MqRIgpGUc7mujfpv8_L2VG7QJl7AgztxEvE",
+        "source_sha256": "7fd98d985afeeadb1bf4a6a7f876a0518aec4e8552199b917a649c011f265980",
+        "target_digest": "683abb94a450f6eda25591aa978ffaa11637696b22f1f9757c0cc8f538e25e01"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "65c06169a556c626f9e91c7b247dc61a82fd88c5",
         "sha256": "7fd98d985afeeadb1bf4a6a7f876a0518aec4e8552199b917a649c011f265980"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "683abb94a450f6eda25591aa978ffaa11637696b22f1f9757c0cc8f538e25e01"
     }
   }
